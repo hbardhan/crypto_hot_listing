@@ -1,0 +1,92 @@
+{
+    "swagger": "2.0",
+    "info": {
+        "description": "Fetch real-time crypto prices, filter by gainers/losers, and view top hot listings.",
+        "title": "Crypto Real-Time Price API",
+        "contact": {},
+        "version": "1.0"
+    },
+    "host": "localhost:8080",
+    "basePath": "/api/v1",
+    "paths": {
+        "/crypto/prices": {
+            "get": {
+                "description": "Fetches live crypto prices (10 coins) and returns top 3 hot listings.",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Crypto"
+                ],
+                "summary": "Get real-time crypto prices",
+                "parameters": [
+                    {
+                        "enum": [
+                            "gainers",
+                            "losers",
+                            "all"
+                        ],
+                        "type": "string",
+                        "default": "all",
+                        "description": "Filter by group (gainers, losers, all)",
+                        "name": "group_by",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/models.Response"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "definitions": {
+        "models.Crypto": {
+            "type": "object",
+            "properties": {
+                "current_price": {
+                    "type": "number"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "price_change_percentage_24h": {
+                    "type": "number"
+                },
+                "symbol": {
+                    "type": "string"
+                }
+            }
+        },
+        "models.Response": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/models.Crypto"
+                    }
+                },
+                "group_by": {
+                    "type": "string"
+                },
+                "hot_listings": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/models.Crypto"
+                    }
+                },
+                "timestamp": {
+                    "type": "string"
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,62 @@
+basePath: /api/v1
+definitions:
+  models.Crypto:
+    properties:
+      current_price:
+        type: number
+      id:
+        type: string
+      name:
+        type: string
+      price_change_percentage_24h:
+        type: number
+      symbol:
+        type: string
+    type: object
+  models.Response:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/models.Crypto'
+        type: array
+      group_by:
+        type: string
+      hot_listings:
+        items:
+          $ref: '#/definitions/models.Crypto'
+        type: array
+      timestamp:
+        type: string
+    type: object
+host: localhost:8080
+info:
+  contact: {}
+  description: Fetch real-time crypto prices, filter by gainers/losers, and view top
+    hot listings.
+  title: Crypto Real-Time Price API
+  version: "1.0"
+paths:
+  /crypto/prices:
+    get:
+      description: Fetches live crypto prices (10 coins) and returns top 3 hot listings.
+      parameters:
+      - default: all
+        description: Filter by group (gainers, losers, all)
+        enum:
+        - gainers
+        - losers
+        - all
+        in: query
+        name: group_by
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.Response'
+      summary: Get real-time crypto prices
+      tags:
+      - Crypto
+swagger: "2.0"
