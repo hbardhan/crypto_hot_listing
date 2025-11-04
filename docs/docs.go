@@ -66,6 +66,10 @@ const docTemplate = `{
                 "price_change_percentage_24h": {
                     "type": "number"
                 },
+                "status": {
+                    "description": "🔥 Hot, ⚡ Warm, 🧊 Stable, ❄️ Cold",
+                    "type": "string"
+                },
                 "symbol": {
                     "type": "string"
                 }
@@ -99,12 +103,12 @@ const docTemplate = `{
 
 // SwaggerInfo holds exported Swagger Info so clients can modify it
 var SwaggerInfo = &swag.Spec{
-	Version:          "1.0",
-	Host:             "localhost:8080",
-	BasePath:         "/api/v1",
+	Version:          "",
+	Host:             "",
+	BasePath:         "",
 	Schemes:          []string{},
-	Title:            "Crypto Real-Time Price API",
-	Description:      "Fetch real-time crypto prices, filter by gainers/losers, and view top hot listings.",
+	Title:            "",
+	Description:      "",
 	InfoInstanceName: "swagger",
 	SwaggerTemplate:  docTemplate,
 	LeftDelim:        "{{",

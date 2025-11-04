@@ -1,13 +1,8 @@
 {
     "swagger": "2.0",
     "info": {
-        "description": "Fetch real-time crypto prices, filter by gainers/losers, and view top hot listings.",
-        "title": "Crypto Real-Time Price API",
-        "contact": {},
-        "version": "1.0"
+        "contact": {}
     },
-    "host": "localhost:8080",
-    "basePath": "/api/v1",
     "paths": {
         "/crypto/prices": {
             "get": {
@@ -59,6 +54,10 @@
                 },
                 "price_change_percentage_24h": {
                     "type": "number"
+                },
+                "status": {
+                    "description": "🔥 Hot, ⚡ Warm, 🧊 Stable, ❄️ Cold",
+                    "type": "string"
                 },
                 "symbol": {
                     "type": "string"

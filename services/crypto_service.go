@@ -1,6 +1,7 @@
 package services
 
 import (
+	"crypto_hot_listing/constants"
 	"crypto_hot_listing/interfaces"
 	"crypto_hot_listing/models"
 	"encoding/json"
@@ -19,7 +20,7 @@ func NewCryptoService() interfaces.CryptoService {
 
 // GetCryptoPrices fetches the latest 10 crypto assets from CoinGecko in INR
 func (s *cryptoService) GetCryptoPrices() ([]models.Crypto, error) {
-	url := "https://api.coingecko.com/api/v3/coins/markets?vs_currency=inr&per_page=10"
+	url := constants.COINGECKO_MARKETS
 	resp, err := http.Get(url)
 	if err != nil {
 		return nil, err

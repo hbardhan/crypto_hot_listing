@@ -1,4 +1,3 @@
-basePath: /api/v1
 definitions:
   models.Crypto:
     properties:
@@ -10,6 +9,9 @@ definitions:
         type: string
       price_change_percentage_24h:
         type: number
+      status:
+        description: "\U0001F525 Hot, ⚡ Warm, \U0001F9CA Stable, ❄️ Cold"
+        type: string
       symbol:
         type: string
     type: object
@@ -28,13 +30,8 @@ definitions:
       timestamp:
         type: string
     type: object
-host: localhost:8080
 info:
   contact: {}
-  description: Fetch real-time crypto prices, filter by gainers/losers, and view top
-    hot listings.
-  title: Crypto Real-Time Price API
-  version: "1.0"
 paths:
   /crypto/prices:
     get:
